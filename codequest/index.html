@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CodeQuest — Aprende a programar jugando</title>
+<meta name="description" content="CodeQuest es un juego gratuito para aprender a programar desde cero: JavaScript y Python, variables, condiciones, bucles, funciones y listas. Sin registro, con retos, estrellas y jefes finales.">
+<meta name="theme-color" content="#070b12">
+<meta property="og:title" content="CodeQuest — Aprende a programar jugando">
+<meta property="og:description" content="Supera retos, derrota jefes y sube de nivel mientras aprendes JavaScript de verdad. Gratis y sin registro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🤖</text></svg>">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<noscript>
+  <p style="margin:0;padding:14px 18px;background:#2a1520;color:#ffd7de;text-align:center;font-family:sans-serif">
+    CodeQuest necesita JavaScript para funcionar. Actívalo en tu navegador y recarga la página.
+  </p>
+</noscript>
+
+<header class="hud">
+  <div class="hud-in">
+    <a class="brand" href="#top" aria-label="CodeQuest, volver al inicio">
+      <span class="brand-icon" aria-hidden="true">🤖</span>
+      <span class="brand-name">Code<b>Quest</b></span>
+    </a>
+    <div class="hud-right">
+      <div class="lvl-chip" title="Tu nivel de jugador">NV <b id="playerLevel">1</b></div>
+      <div class="xp" title="Experiencia">
+        <div class="xp-track"><div class="xp-fill" id="xpFill"></div></div>
+        <span id="xpText">0 / 200 XP</span>
+      </div>
+      <div class="streak-chip" id="streakPill" title="Aciertos seguidos">🔥 <b id="streakVal">0</b></div>
+      <button class="icon-btn" id="soundBtn" type="button" aria-label="Activar o desactivar sonido" title="Sonido">🔊</button>
+      <button class="icon-btn" id="resetBtn" type="button" aria-label="Reiniciar todo el progreso" title="Reiniciar progreso">↺</button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="badge">🎮 Juego gratuito · Sin registro</span>
+      <h1>Aprende a programar<br><em>sin aburrirte</em></h1>
+      <p class="lead">Supera retos, derrota jefes y sube de nivel mientras aprendes JavaScript y Python de verdad. Cada acierto te acerca a tu próximo <b>logro</b>.</p>
+      <div class="hero-actions">
+        <button class="btn btn-primary" id="continueBtn" type="button">▸ Continuar aventura</button>
+        <a class="btn btn-ghost" href="#mapa">🗺️ Ver el mapa</a>
+        <a class="btn btn-ghost" href="#sandbox">🧪 Modo libre</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-ico" aria-hidden="true">⭐</span><b id="statStars">0</b><small>estrellas</small></div>
+        <div class="stat"><span class="stat-ico" aria-hidden="true">✅</span><b id="statLevels">0</b><small>niveles</small></div>
+        <div class="stat"><span class="stat-ico" aria-hidden="true">🔥</span><b id="statStreak">0</b><small>mejor racha</small></div>
+      </div>
+    </div>
+
+    <div class="hero-visual" aria-hidden="true">
+      <div class="terminal">
+        <div class="term-bar"><span></span><span></span><span></span><i>codequest.js</i></div>
+        <pre class="term-code"><span class="tok-kw">const</span> mundo = <span class="tok-str">"CodeQuest"</span>;
+<span class="tok-kw">let</span> ganas = <span class="tok-num">100</span>;
+
+<span class="tok-kw">while</span> (ganas &gt; <span class="tok-num">0</span>) {
+  aprender();
+  divertirse();
+  ganas++;
+}
+
+<span class="tok-out">▸ ¡Nivel desbloqueado! 🚀</span><span class="caret"></span></pre>
+      </div>
+      <div class="float-chip chip-a">+50 XP</div>
+      <div class="float-chip chip-b">🏆 ¡Jefe derrotado!</div>
+    </div>
+  </section>
+
+  <section class="how" aria-label="Cómo se juega">
+    <article class="how-card">
+      <span class="how-ico" aria-hidden="true">🎯</span>
+      <h3>Retos de 1 minuto</h3>
+      <p>Nada de vídeos eternos. Aprendes resolviendo pequeños desafíos con código real.</p>
+    </article>
+    <article class="how-card">
+      <span class="how-ico" aria-hidden="true">👾</span>
+      <h3>Jefes finales</h3>
+      <p>Cada mundo termina con un desafío que combina todo lo que has aprendido.</p>
+    </article>
+    <article class="how-card">
+      <span class="how-ico" aria-hidden="true">🏅</span>
+      <h3>Progreso que se guarda</h3>
+      <p>Gana XP, estrellas y logros. Vuelve cuando quieras: tu avance queda en el navegador.</p>
+    </article>
+  </section>
+
+  <section id="mapa" class="map">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Tu aventura</span>
+        <h2>Mapa de mundos</h2>
+      </div>
+      <p>Completa los retos en orden. Derrota al jefe de cada mundo para desbloquear el siguiente.</p>
+    </div>
+    <div id="worlds" class="worlds"></div>
+  </section>
+
+  <section id="sandbox" class="sandbox">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Laboratorio</span>
+        <h2>Modo libre</h2>
+      </div>
+      <p>Escribe JavaScript de verdad, ejecútalo y mira el resultado. Sin miedo a romper nada: corre aislado en tu navegador.</p>
+    </div>
+
+    <div class="sb-card">
+      <div class="sb-toolbar">
+        <div class="sb-examples" role="group" aria-label="Ejemplos de código">
+          <span class="sb-label">Ejemplos:</span>
+          <button class="sb-chip" type="button" data-example="hola">Hola mundo</button>
+          <button class="sb-chip" type="button" data-example="fizzbuzz">FizzBuzz</button>
+          <button class="sb-chip" type="button" data-example="frutas">Listas</button>
+          <button class="sb-chip" type="button" data-example="fibonacci">Fibonacci</button>
+          <button class="sb-chip" type="button" data-example="promedio">Promedio</button>
+        </div>
+        <div class="sb-actions">
+          <button class="btn btn-primary" id="runCode" type="button">▸ Ejecutar</button>
+          <button class="btn btn-ghost" id="clearOutput" type="button">Limpiar</button>
+        </div>
+      </div>
+
+      <div class="sb-grid">
+        <div class="sb-pane">
+          <div class="sb-pane-head">
+            <span class="sb-dot" aria-hidden="true"></span>
+            <span>editor.js</span>
+            <span class="sb-meta" id="sbLines">1 línea</span>
+          </div>
+          <textarea id="codeEditor" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Editor de código JavaScript" placeholder="// Escribe tu código aquí..."></textarea>
+        </div>
+        <div class="sb-pane sb-pane-console">
+          <div class="sb-pane-head">
+            <span class="sb-dot out" aria-hidden="true"></span>
+            <span>consola</span>
+            <span class="sb-status" id="sbStatus">Listo</span>
+          </div>
+          <div class="sb-output" id="codeOutput" aria-live="polite"><span class="out-muted">// Pulsa «Ejecutar» para ver el resultado…</span></div>
+        </div>
+      </div>
+
+      <div class="sb-foot">
+        <span>🔒 Se ejecuta aislado con un Web Worker · no puede tocar la página ni tu progreso.</span>
+        <span class="sb-shortcut"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> para ejecutar</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="logros" class="ach">
+    <div class="sec-head">
+      <div>
+        <span class="kicker">Extras</span>
+        <h2>Logros</h2>
+      </div>
+      <p id="achCount">0 de 8 desbloqueados</p>
+    </div>
+    <div id="achGrid" class="ach-grid"></div>
+  </section>
+</main>
+
+<footer>
+  <p>Hecho para aprender de verdad · Tu progreso se guarda solo en este navegador.</p>
+  <p class="tiny">Truco: pulsa <kbd>1</kbd>–<kbd>4</kbd> para responder y <kbd>Enter</kbd> para continuar.</p>
+</footer>
+
+<div class="overlay" id="overlay" aria-hidden="true">
+  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Reto" tabindex="-1"></div>
+</div>
+
+<canvas id="confetti" aria-hidden="true"></canvas>
+<div id="toasts" class="toasts" aria-live="polite"></div>
+
+<script src="game.js"></script>
+</body>
+</html>
