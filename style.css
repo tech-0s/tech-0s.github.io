@@ -451,6 +451,105 @@ a:hover{text-decoration:none}
   margin:0;
 }
 
+/* ============================ NOVEDADES ============================ */
+.updates-status{
+  margin:0 0 8px;
+  text-align:center;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
+.timeline{
+  position:relative;
+  max-width:840px;
+  margin:0 auto;
+  padding-left:34px;
+  display:flex;
+  flex-direction:column;
+  gap:18px;
+}
+/* línea vertical de la timeline */
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:10px;
+  bottom:10px;
+  width:2px;
+  border-radius:2px;
+  background:linear-gradient(180deg, rgba(0,229,255,.75), rgba(0,229,255,.15) 70%, transparent);
+  pointer-events:none;
+}
+
+.update-item{
+  position:relative;
+  background:var(--card);
+  border:1px solid var(--line);
+  border-radius:var(--radius);
+  padding:20px 24px;
+  transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+/* punto cian sobre la línea */
+.update-item::before{
+  content:"";
+  position:absolute;
+  left:-32px;
+  top:26px;
+  width:14px;
+  height:14px;
+  border-radius:50%;
+  background:var(--cyan);
+  border:3px solid var(--bg);
+  box-shadow:0 0 12px rgba(0,229,255,.8);
+}
+.update-item:hover{
+  background:var(--card-hover);
+  transform:translateX(5px);
+  border-color:rgba(0,229,255,.45);
+  box-shadow:0 14px 40px rgba(0,0,0,.4), 0 0 30px rgba(0,229,255,.08);
+}
+
+.update-meta{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  flex-wrap:wrap;
+  margin-bottom:10px;
+}
+.update-tag{
+  font-size:.74rem;
+  font-weight:700;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  color:#04121a;
+  background:var(--cyan);
+  border-radius:999px;
+  padding:4px 12px;
+  box-shadow:0 0 16px rgba(0,229,255,.4);
+}
+.update-date{
+  font-size:.85rem;
+  color:var(--muted);
+  font-variant-numeric:tabular-nums;
+}
+.update-date::before{
+  content:"•";
+  color:var(--cyan);
+  margin-right:8px;
+}
+.update-title{
+  margin:0 0 6px;
+  font-size:1.08rem;
+  font-weight:700;
+  letter-spacing:-.01em;
+  color:#fff;
+}
+.update-desc{
+  margin:0;
+  color:var(--muted);
+  font-size:.95rem;
+}
+
 /* ============================ CTA DESCARGA ============================ */
 .cta{padding-bottom:clamp(64px,9vw,100px)}
 .cta-card{
@@ -583,6 +682,9 @@ footer .dot{color:var(--cyan)}
   .manifesto .card::before{font-size:3.6rem;top:6px;right:16px}
   .cta-actions .btn{width:100%}
   .brand{font-size:1.02rem}
+  .timeline{padding-left:26px}
+  .update-item{padding:18px 18px}
+  .update-item::before{left:-24px;top:22px}
 }
 
 /* ============================ MOVIMIENTO REDUCIDO ============================ */

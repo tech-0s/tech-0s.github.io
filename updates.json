@@ -1,0 +1,20 @@
+[
+  {
+    "fecha": "2026-12-17",
+    "proyecto": "Tech-0s Systems",
+    "titulo": "Rediseño web de Tech-0s Systems",
+    "descripcion": "Nueva web con estética Windows 11: fondo oscuro, acentos cian, diseño responsive y carga instantánea con HTML5, CSS3 y JavaScript puro."
+  },
+  {
+    "fecha": "2026-12-15",
+    "proyecto": "Tech-Control",
+    "titulo": "Lanzamiento de Tech-Control",
+    "descripcion": "Mini aplicación ligera de monitoreo, seguridad y optimización en 1 clic, con consumo mínimo de memoria."
+  },
+  {
+    "fecha": "2026-12-10",
+    "proyecto": "Tech-0s",
+    "titulo": "Optimización de tech-0s 7 \"gigi\"",
+    "descripcion": "Ajustes de rendimiento y reducción de consumo para equipos con 4 GB de RAM: exprimir cada megabyte sin sacrificar fluidez."
+  }
+]

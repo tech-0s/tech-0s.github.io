@@ -95,6 +95,15 @@
     </div>
   </section>
 
+  <!-- ==================== NOVEDADES ==================== -->
+  <section class="section" id="novedades">
+    <div class="wrap">
+      <h2 class="section-title reveal">Novedades y Actualizaciones</h2>
+      <p class="updates-status" id="updates-status" role="status">Cargando novedades…</p>
+      <div class="timeline" id="updates-list"></div>
+    </div>
+  </section>
+
   <!-- ==================== MANIFIESTO ==================== -->
   <section class="section" id="filosofia">
     <div class="wrap">
@@ -245,6 +254,106 @@
     }, { rootMargin: "-45% 0px -50% 0px" });
     sections.forEach(function (s) { so.observe(s); });
   }
+})();
+
+/* --- Novedades desde updates.json (fetch puro) --- */
+(function () {
+  "use strict";
+
+  var statusEl = document.getElementById("updates-status");
+  var list = document.getElementById("updates-list");
+
+  function showStatus(msg) {
+    statusEl.textContent = msg;
+    statusEl.hidden = false;
+  }
+
+  /* "2026-12-17" -> "17 dic 2026" (sin problemas de zona horaria) */
+  function fmtFecha(f) {
+    if (!f) return "";
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(f).trim());
+    if (!m) return String(f);
+    var meses = ["ene", "feb", "mar", "abr", "may", "jun",
+                 "jul", "ago", "sep", "oct", "nov", "dic"];
+    return parseInt(m[3], 10) + " " + meses[parseInt(m[2], 10) - 1] + " " + m[1];
+  }
+
+  function createItem(it) {
+    var a = document.createElement("article");
+    a.className = "update-item reveal";
+
+    var meta = document.createElement("div");
+    meta.className = "update-meta";
+
+    var tag = document.createElement("span");
+    tag.className = "update-tag";
+    tag.textContent = (it && it.proyecto) ? it.proyecto : "Tech-0s";
+
+    var date = document.createElement("span");
+    date.className = "update-date";
+    date.textContent = fmtFecha(it && it.fecha);
+
+    meta.appendChild(tag);
+    meta.appendChild(date);
+
+    var h = document.createElement("h3");
+    h.className = "update-title";
+    h.textContent = (it && it.titulo) || "";
+
+    var p = document.createElement("p");
+    p.className = "update-desc";
+    p.textContent = (it && it.descripcion) || "";
+
+    a.appendChild(meta);
+    a.appendChild(h);
+    a.appendChild(p);
+    return a;
+  }
+
+  fetch("updates.json", { cache: "no-store" })
+    .then(function (res) {
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return res.json();
+    })
+    .then(function (data) {
+      var items = Array.isArray(data) ? data
+                : (data && Array.isArray(data.novedades)) ? data.novedades : [];
+
+      if (!items.length) {
+        showStatus("Pronto habrá novedades.");
+        return;
+      }
+
+      var frag = document.createDocumentFragment();
+      /* Se respeta el orden del archivo: lo que subas arriba en updates.json
+         aparece arriba en la página. */
+      items.forEach(function (it, i) {
+        var el = createItem(it);
+        el.style.transitionDelay = (Math.min(i, 5) * 0.07) + "s";
+        frag.appendChild(el);
+      });
+      list.appendChild(frag);
+      statusEl.hidden = true;
+
+      var els = list.querySelectorAll(".reveal");
+      var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (reduce || !("IntersectionObserver" in window)) {
+        els.forEach(function (e) { e.classList.add("in"); });
+        return;
+      }
+      var io = new IntersectionObserver(function (entries, obs) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in");
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      els.forEach(function (e) { io.observe(e); });
+    })
+    .catch(function () {
+      showStatus("No se pudieron cargar las novedades: comprueba que updates.json esté junto a index.html.");
+    });
 })();
 </script>
 
