@@ -497,6 +497,29 @@ a:hover{text-decoration:none}
 .cta-note a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
 .cta-note a:hover{color:var(--cyan)}
 
+/* --- Versiones lite dentro de Descargar --- */
+.versions{margin-top:38px}
+.versions-title{
+  margin:0 0 22px;
+  text-align:center;
+  font-size:1.02rem;
+  font-weight:600;
+  letter-spacing:.01em;
+  color:var(--muted);
+}
+.version-actions{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:18px;
+}
+.btn-sm{
+  padding:9px 16px;
+  font-size:.88rem;
+  border-radius:9px;
+  gap:6px;
+}
+
 /* ============================ FOOTER ============================ */
 footer{
   position:relative;
