@@ -3,26 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Tech-0s Systems — LMDE 7 a mi manera</title>
-<meta name="description" content="Tech-0s Systems: sistemas operativos y herramientas ligeras basados en LMDE 7 (Debian Trixie) con Cinnamon. Mientras otros consumen, yo construyo.">
+<title>Tech-0s Systems — Sistemas operativos ligeros para revivir tu PC | Descarga gratis</title>
+<meta name="description" content="Tech-0s: sistemas operativos ligeros basados en LMDE 7 (Debian Trixie) con Cinnamon, optimizados para equipos de 4 GB de RAM. ISO gratis, versiones XFCE y KDE, Tech-Tienda y CodeQuest.">
+<meta name="keywords" content="tech-0s, techos, linux, LMDE, Debian Trixie, Cinnamon, distro ligera, sistema operativo ligero, XFCE, KDE Plasma, ISO, descargar, revivir PC antigua">
 <meta name="author" content="Tech-0s Systems">
 <link rel="canonical" href="https://tech-0s.is-a.dev/">
 <meta name="theme-color" content="#121417">
 <meta name="color-scheme" content="dark">
 <meta property="og:site_name" content="Tech-0s Systems">
-<meta property="og:title" content="Tech-0s Systems — LMDE 7 a mi manera">
-<meta property="og:description" content="Sistemas operativos y herramientas ligeras para revivir computadoras. Mientras otros consumen, yo construyo.">
+<meta property="og:title" content="Tech-0s Systems — Sistemas operativos ligeros para revivir tu PC">
+<meta property="og:description" content="LMDE 7 optimizado para equipos de 4 GB de RAM. ISO gratis, versiones XFCE y KDE, tienda de apps y juegos para aprender a programar.">
 <meta property="og:image" content="https://tech-0s.is-a.dev/tech-os-logo.png">
+<meta property="og:image:width" content="1920">
+<meta property="og:image:height" content="1080">
+<meta property="og:image:alt" content="Logo y escritorio de Tech-0s Systems">
 <meta property="og:url" content="https://tech-0s.is-a.dev/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_ES">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Tech-0s Systems — LMDE 7 a mi manera">
-<meta name="twitter:description" content="Sistemas operativos y herramientas ligeras para revivir computadoras.">
+<meta name="twitter:title" content="Tech-0s Systems — Sistemas operativos ligeros para revivir tu PC">
+<meta name="twitter:description" content="LMDE 7 optimizado para equipos de 4 GB de RAM. ISO gratis, versiones XFCE y KDE y más proyectos.">
 <meta name="twitter:image" content="https://tech-0s.is-a.dev/tech-os-logo.png">
 <link rel="icon" href="tech-os-logo.png">
 <link rel="preload" href="style.css" as="style">
 <link rel="stylesheet" href="style.css">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://tech-0s.is-a.dev/#website",
+      "url": "https://tech-0s.is-a.dev/",
+      "name": "Tech-0s Systems",
+      "description": "Sistemas operativos y herramientas ligeras basados en LMDE 7 para revivir computadoras.",
+      "inLanguage": "es-ES",
+      "publisher": { "@id": "https://tech-0s.is-a.dev/#organization" }
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://tech-0s.is-a.dev/#organization",
+      "name": "Tech-0s Systems",
+      "url": "https://tech-0s.is-a.dev/",
+      "logo": "https://tech-0s.is-a.dev/tech-os-logo.png",
+      "sameAs": ["https://github.com/tech-0s"]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "tech-0s 7 \"gigi\"",
+      "operatingSystem": "Linux (LMDE 7 / Debian Trixie)",
+      "applicationCategory": "OperatingSystem",
+      "description": "Sistema operativo ligero basado en LMDE 7 con Cinnamon, optimizado para equipos con poca RAM.",
+      "image": "https://tech-0s.is-a.dev/tech-os-logo.png",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR",
+        "url": "https://archive.org/details/tech-0s-7-gigi"
+      },
+      "downloadUrl": "https://archive.org/download/tech-0s-7-gigi/tech-0s-7-gigi.iso"
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "tech-0s-lite (XFCE)",
+      "operatingSystem": "Linux",
+      "applicationCategory": "OperatingSystem",
+      "description": "Versión ultraligera de tech-0s con escritorio XFCE, zram, earlyoom y preload para equipos de 4 GB o menos."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "tech-0s-kde (Plasma 6)",
+      "operatingSystem": "Linux",
+      "applicationCategory": "OperatingSystem",
+      "description": "tech-0s con KDE Plasma 6 y Wayland: lo más moderno sin sacrificar fluidez en 3-4 GB de RAM."
+    },
+    {
+      "@type": "VideoGame",
+      "name": "CodeQuest",
+      "url": "https://tech-0s.is-a.dev/codequest/",
+      "genre": "Educacional",
+      "inLanguage": "es-ES",
+      "description": "Juego gratuito para aprender a programar JavaScript y Python jugando, sin registro."
+    }
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -41,8 +107,10 @@
 
     <nav class="nav" id="nav" aria-label="Navegación principal">
       <a href="#ecosistema">Ecosistema</a>
+      <a href="#capturas">Capturas</a>
       <a href="#filosofia">Filosofía</a>
       <a class="nav-cta" href="#descargar">Descargar</a>
+      <a href="#reportar" class="btn btn-ghost" style="margin-left:10px;padding:6px 14px;font-size:14px;">Reportar fallo</a>
     </nav>
   </div>
 </header>
@@ -91,6 +159,106 @@
           <h3>Tech-Tienda</h3>
           <p>Gestor de aplicaciones rápido y unificado con bajo consumo de memoria.</p>
         </article>
+
+        <article class="card reveal">
+          <span class="tag">1400+ apps</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="1.6"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="1.6"/><path d="M13.5 17.2h7.5M17.2 13.5v7.5"/></svg>
+          </div>
+          <h3>Tech-Store</h3>
+          <p>Catálogo GTK3 con más de 1400 aplicaciones, búsqueda instantánea e instalación en un clic.</p>
+        </article>
+
+        <article class="card reveal">
+          <span class="tag">Juega y aprende</span>
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M7.5 7.5h9a4.5 4.5 0 0 1 4.4 5.4l-.6 3.1A2.6 2.6 0 0 1 16 17.6l-1.4-1.6H9.4L8 17.6a2.6 2.6 0 0 1-4.3-1.6l-.6-3.1A4.5 4.5 0 0 1 7.5 7.5Z"/><path d="M7 11.4v2.2M5.9 12.5h2.2M15.6 11.9h.01M17.6 13.6h.01"/></svg>
+          </div>
+          <h3>CodeQuest</h3>
+          <p>Juego gratuito para aprender a programar JavaScript y Python: retos, niveles y jefes finales. Sin registro.</p>
+        </article>
+
+        <article class="card reveal">
+          <div class="card-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><circle cx="6.5" cy="6" r="2.5"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="8" r="2.5"/><path d="M6.5 8.5v7M17.5 10.5c0 3.4-2.7 4.6-6 5.2"/></svg>
+          </div>
+          <h3>Código abierto</h3>
+          <p>Todos los proyectos, scripts de build y esta misma web están públicos. Copia, mejora y comparte.</p>
+        </article>
+      </div>
+
+      <div class="section-actions reveal">
+        <a class="btn btn-primary" href="https://github.com/tech-0s">Ver proyectos en GitHub</a>
+        <a class="btn btn-ghost" href="codequest/">Jugar a CodeQuest</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== CAPTURAS ==================== -->
+  <section class="section" id="capturas">
+    <div class="wrap">
+      <h2 class="section-title reveal">Así se ve tech-0s</h2>
+      <p class="section-lead reveal">Capturas reales de tech-0s en marcha: escritorio, terminal y la app <code>tech-os</code>. Pulsa cualquier imagen para verla a tamaño completo.</p>
+
+      <div class="gallery">
+        <figure class="shot shot-main reveal">
+          <a href="images/screen-escritorio.png" target="_blank" rel="noopener">
+            <img src="images/screen-escritorio.png" width="1366" height="768"
+                 alt="Escritorio de tech-0s con fondo de montañas, reloj, dock y la guía tech-os abierta"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>Escritorio en uso — guia <code>tech-os</code> y terminal</figcaption>
+        </figure>
+
+        <figure class="shot shot-wide reveal">
+          <a href="images/screen-terminal.png" target="_blank" rel="noopener">
+            <img src="images/screen-terminal.png" width="654" height="410"
+                 alt="Terminal de tech-0s mostrando la guía de comandos tech-os"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>Terminal — guía de comandos <code>tech-os</code></figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <a href="images/screen-welcome-1.png" target="_blank" rel="noopener">
+            <img src="images/screen-welcome-1.png" width="537" height="517"
+                 alt="App tech-os en la pestaña Bienvenida con accesos rápidos"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>App tech-os — bienvenida</figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <a href="images/screen-welcome-2.png" target="_blank" rel="noopener">
+            <img src="images/screen-welcome-2.png" width="537" height="517"
+                 alt="App tech-os en la pestaña Guía con la lista de comandos del sistema"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>App tech-os — guía de comandos</figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <a href="images/screen-welcome-3.png" target="_blank" rel="noopener">
+            <img src="images/screen-welcome-3.png" width="537" height="517"
+                 alt="App tech-os en la pestaña Acciones con acciones rápidas"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>App tech-os — acciones rápidas</figcaption>
+        </figure>
+
+        <figure class="shot reveal">
+          <a href="images/screen-welcome-4.png" target="_blank" rel="noopener">
+            <img src="images/screen-welcome-4.png" width="537" height="517"
+                 alt="App tech-os en la pestaña Sistema con información del equipo"
+                 loading="lazy" decoding="async">
+          </a>
+          <figcaption>App tech-os — info del sistema</figcaption>
+        </figure>
+      </div>
+
+      <div class="section-actions reveal">
+        <a class="btn btn-primary" href="#descargar">Quiero instalarlo</a>
+        <a class="btn btn-ghost" href="https://archive.org/details/tech-0s-7-gigi">Ver más en Internet Archive</a>
       </div>
     </div>
   </section>
@@ -178,11 +346,54 @@
     </div>
   </section>
 
+  <!-- ==================== REPORTAR FALLO ==================== -->
+  <section class="section" id="reportar">
+    <div class="wrap">
+      <div class="grid" style="grid-template-columns:1fr 1fr; gap:24px; align-items:start;">
+        <div>
+          <h2 class="section-title reveal">¿La ISO te funciona? Cuéntanoslo</h2>
+          <p class="reveal">Tu reporte ayuda a mejorar tech-0s para todos. Si instalaste tech-0s o tech-0s-lite, avisa si arranca bien o si algo falló.</p>
+
+          <div class="reveal" style="margin-top:16px;">
+            <h3 style="color:var(--cyan);margin:0 0 10px 0;">Canales de contacto</h3>
+            <ul style="list-style:none;padding:0;margin:0;line-height:1.9;">
+              <li><a href="https://github.com/tech-0s/tech-0s/issues" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:8px;width:fit-content;">🐛 Abrir issue en GitHub</a></li>
+              <li><a href="mailto:soporte@tech-0s.is-a.dev?subject=Reporte%20de%20ISO%20-%20tech-0s" class="btn btn-ghost" style="display:inline-flex;align-items:center;gap:8px;width:fit-content;">✉️ Enviar correo</a></li>
+              <li style="color:var(--muted);font-size:14px;">O comenta en la publicación de descarga de Internet Archive.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="card reveal">
+          <h3 style="margin-top:0;color:var(--cyan);">Qué incluir en tu reporte</h3>
+          <ul style="margin:0;padding-left:18px;color:var(--text);line-height:1.8;">
+            <li>Modelo de tu PC o laptop (marca y año aproximado)</li>
+            <li>Cuánta RAM tiene (2 GB, 4 GB, 8 GB…)</li>
+            <li>Procesador (Intel, AMD, año aproximado)</li>
+            <li>¿Arranca el GRUB con el tema tech-0s?</li>
+            <li>¿Aparece la pantalla de login con fondo <code>cyber-sun.png</code>?</li>
+            <li>¿Se abre la ventana Tech-Welcome al iniciar sesión?</li>
+            <li>¿Funcionan <code>tech-tienda</code>, <code>tech-control</code> y <code>tech-welcome</code>?</li>
+            <li>¿Se congela o aparece algún mensaje de error?</li>
+          </ul>
+          <p style="margin-top:14px;font-size:14px;color:var(--muted);">Adjunta una captura de pantalla si puedes. ¡Gracias por probar tech-0s!</p>
+        </div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <!-- ==================== FOOTER ==================== -->
 <footer>
   <p>Desarrollado por Tech-0s Systems <span class="dot">•</span> Código libre y ligero.</p>
+  <nav class="footer-links" aria-label="Enlaces de interés">
+    <a href="https://github.com/tech-0s">GitHub</a>
+    <a href="#reportar">Reportar fallo</a>
+    <a href="codequest/">CodeQuest</a>
+    <a href="#capturas">Capturas</a>
+    <a href="#descargar">Descargar ISO</a>
+    <a href="https://archive.org/details/tech-0s-7-gigi">Internet Archive</a>
+  </nav>
 </footer>
 
 <script>
